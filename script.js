@@ -8,6 +8,9 @@ sealFace.src = 'imgs/Face.png';
 const fatSeal = new Image();
 fatSeal.src = 'imgs/fatseal.png';
 
+const heart = new Image();
+heart.src = 'imgs/heart.png';
+
 file.onchange = () => {
     if(!file.files.length) return;
 
@@ -64,9 +67,13 @@ function draw(){
         
         ctx.restore();
     }
-
+    
     ctx.globalCompositeOperation = 'source-in';
-    ctx.drawImage(fatSeal, 0, 0, canvas.width, canvas.height);    
+    ctx.drawImage(fatSeal, 0, 0, canvas.width, canvas.height);
+
+    ctx.globalCompositeOperation = 'source-over';
+    let size = radius * 2.5;
+    ctx.drawImage(heart, canvas.width/2 - size/2, canvas.height/2 - size/2, size, size);
 
     requestAnimationFrame(draw);
 }
