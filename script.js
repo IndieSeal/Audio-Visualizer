@@ -1,4 +1,7 @@
 const file = document.getElementById('file');
+const imgfile = document.getElementById('imgfile');
+const reset_imgfile = document.getElementById('reset_imgfile')
+
 const audio = document.getElementById('audio');
 const canvas = document.getElementById('canvas');
 const ctx = canvas.getContext('2d');
@@ -6,7 +9,7 @@ const sealFace = new Image();
 sealFace.src = 'imgs/Face.png';
 
 const fatSeal = new Image();
-fatSeal.src = 'imgs/fatseal.png';
+resetFatSeal();
 
 const heart = new Image();
 heart.src = 'imgs/heart.png';
@@ -16,6 +19,17 @@ file.onchange = () => {
 
     audio.src = URL.createObjectURL(file.files[0]);
 };
+
+imgfile.onchange = () => {
+    if(!imgfile.files.length) return;
+
+    fatSeal.src = URL.createObjectURL(imgfile.files[0]);
+}
+
+reset_imgfile.onclick = resetFatSeal;
+function resetFatSeal(){
+    fatSeal.src = 'imgs/fatseal.png';
+}
 
 let audioCtx;
 let analyzer;
