@@ -42,6 +42,10 @@ let analyzer;
 let data;
 
 audio.onplay = () => {
+    loadNewAudio();
+};
+
+function loadNewAudio(stopped){
     if(!audioCtx){
         audioCtx = new AudioContext();
         const source = audioCtx.createMediaElementSource(audio);
@@ -53,14 +57,14 @@ audio.onplay = () => {
         analyzer.fftSize = 256;
 
         data = new Uint8Array(analyzer.frequencyBinCount);
-        draw();
+        draw(stopped);
     }
 
     audioCtx.resume();
-};
+}
 
 let maxStrength = 0;
-function draw(){
+function draw(stopped){
     analyzer.getByteFrequencyData(data);
     
     ctx.globalCompositeOperation = 'source-over';
@@ -87,7 +91,7 @@ function draw(){
         strength += height;
         const x = -barWidth/2;
         const y = radius;
-        ctx.fillRect(x, y, barWidth, height);
+        ctx.fillRect(x, y, barWidth * 1.25, height);
         
         ctx.restore();
     }
@@ -100,6 +104,7 @@ function draw(){
     ctx.globalCompositeOperation = 'source-over';
     let lerpValue = strength / maxStrength;
     let size = radius * 2.5 * lerp(1, 1.75, lerpValue);
+    if(stopped) size = radius * 2.5;
     ctx.drawImage(heart, canvas.width/2 - size/2, canvas.height/2 - size/2, size, size);
 
     requestAnimationFrame(draw);
@@ -109,3 +114,5 @@ function lerp(start, end, t) {
     t = Math.min(1, Math.max(0, t));
     return start + (end - start) * t;
 }
+
+loadNewAudio();
