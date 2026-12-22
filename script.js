@@ -1,3 +1,9 @@
+// Due to the message that was posted in Advent's Bulletin today,
+// I followed the guide and wrote some of the code by hand to understand it.
+// You should be able to reduce time about 20-40m mostliikely.
+// But most of the. time was me trying to experiment and getting the bars rotate in a circular way working.
+// I also had a failed version where I was going to make the bars seals with rainbows, so yeah.
+
 const file = document.getElementById('file');
 const imgfile = document.getElementById('imgfile');
 const reset_imgfile = document.getElementById('reset_imgfile')
@@ -53,6 +59,7 @@ audio.onplay = () => {
     audioCtx.resume();
 };
 
+let maxStrength = 0;
 function draw(){
     analyzer.getByteFrequencyData(data);
     
@@ -67,6 +74,8 @@ function draw(){
     let pivotX = canvas.width / 2;
     let pivotY = canvas.height / 2;
 
+    //let minStrength = dataLength*(radius/2);
+    let strength = 0;
     for(let i = 0; i < dataLength; i++){
         let angle = (Math.PI * 2) * (i / dataLength);
     
@@ -75,19 +84,28 @@ function draw(){
         ctx.rotate(angle);
 
         const height = Math.max(data[i]*1.5, radius/2);
+        strength += height;
         const x = -barWidth/2;
         const y = radius;
         ctx.fillRect(x, y, barWidth, height);
         
         ctx.restore();
     }
+
+    if(strength > maxStrength) maxStrength = strength;
     
     ctx.globalCompositeOperation = 'source-in';
     ctx.drawImage(fatSeal, 0, 0, canvas.width, canvas.height);
 
     ctx.globalCompositeOperation = 'source-over';
-    let size = radius * 2.5;
+    let lerpValue = strength / maxStrength;
+    let size = radius * 2.5 * lerp(1, 1.75, lerpValue);
     ctx.drawImage(heart, canvas.width/2 - size/2, canvas.height/2 - size/2, size, size);
 
     requestAnimationFrame(draw);
+}
+
+function lerp(start, end, t) {
+    t = Math.min(1, Math.max(0, t));
+    return start + (end - start) * t;
 }
