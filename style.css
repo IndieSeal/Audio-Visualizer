@@ -1,0 +1,39 @@
+body{
+    display: flex;
+    flex-direction: column;
+    
+    align-items: center;
+}
+
+.fileHolder{
+    display: flex;
+    flex-direction: row;
+
+    @media (max-width: 768px) {
+        flex-direction: column;
+    }
+}
+
+input{
+    width: fit-content;
+
+    font-size: 1rem;
+    background-color: rgb(126, 158, 184);
+
+    padding: 16px;
+    border-radius: 8px;
+}
+input[type="file"]::file-selector-button,
+input[type="file"]::-webkit-file-upload-button{
+    padding: 16px;
+
+    background-color: rgb(151, 182, 207);
+    color: white;
+    font-size: 1rem;
+
+    border-radius: 32px;
+}
+
+#audio{
+
+}

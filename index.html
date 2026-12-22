@@ -3,15 +3,22 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
     <title>Seal Visualizer</title>
 </head>
 <body>
-    <input type="file" id="file" accept="audio/*,.mp3,.wav">
-    <audio id="audio" src="spokenfor.mp3" controls></audio>
-    
-    <p>(only accepts .png)</p>
-    <input type="file" id="imgfile" accept=".png">
-    <button id="reset_imgfile">Return to fat seal</button>
+    <div class="fileHolder">
+        <div>
+            <p>Upload a custom song here :]!</p>
+            <input type="file" id="file" accept="audio/*,.mp3,.wav">
+            <audio id="audio" src="spokenfor.mp3" controls></audio>
+        </div>
+        <div>
+            <p>Upload a custom image here :D!</p>
+            <input type="file" id="imgfile" accept=".png">
+            <button id="reset_imgfile">Return to fat seal</button>
+        </div>
+    </div>
     
     <canvas id="canvas" width="600" height="600"></canvas>
 
