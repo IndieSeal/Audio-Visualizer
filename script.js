@@ -42,13 +42,27 @@ function draw(){
     ctx.globalCompositeOperation = 'source-over';
     ctx.clearRect(0, 0, canvas.width, canvas.height);
 
-    const barWidth = canvas.width / data.length;
+    const radius = 40;
+    const barWidth = (Math.PI * 2 * radius) / (data.length * 0.5);
+
+    let pivotX = canvas.width / 2;
+    let pivotY = canvas.height / 2;
+
     for(let i = 0; i < data.length; i++){
-        
-        const height = data[i];
-        ctx.fillRect(i * barWidth, canvas.height - height, barWidth - 1, height);
-    }
+        let angle = (Math.PI * 2) * (i / data.length);
     
+        ctx.save();
+        ctx.translate(pivotX, pivotY);
+        ctx.rotate(angle);
+
+        const height = Math.max(data[i]*2, radius);
+        const x = -barWidth/2;
+        const y = radius;
+        ctx.fillRect(x, y, barWidth, height);
+        
+        ctx.restore();
+    }
+
     ctx.globalCompositeOperation = 'source-in';
     ctx.drawImage(fatSeal, 0, 0, canvas.width, canvas.height);    
 
