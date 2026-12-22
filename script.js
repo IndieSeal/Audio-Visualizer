@@ -2,6 +2,11 @@ const file = document.getElementById('file');
 const audio = document.getElementById('audio');
 const canvas = document.getElementById('canvas');
 const ctx = canvas.getContext('2d');
+const sealFace = new Image();
+sealFace.src = 'imgs/Face.png';
+
+const fatSeal = new Image();
+fatSeal.src = 'imgs/fatseal.png';
 
 file.onchange = () => {
     if(!file.files.length) return;
@@ -22,7 +27,7 @@ audio.onplay = () => {
         source.connect(analyzer);
         analyzer.connect(audioCtx.destination);
 
-        analyzer.fftSize = 128;
+        analyzer.fftSize = 256;
 
         data = new Uint8Array(analyzer.frequencyBinCount);
         draw();
@@ -33,13 +38,19 @@ audio.onplay = () => {
 
 function draw(){
     analyzer.getByteFrequencyData(data);
+    
+    ctx.globalCompositeOperation = 'source-over';
     ctx.clearRect(0, 0, canvas.width, canvas.height);
 
     const barWidth = canvas.width / data.length;
     for(let i = 0; i < data.length; i++){
+        
         const height = data[i];
         ctx.fillRect(i * barWidth, canvas.height - height, barWidth - 1, height);
     }
+    
+    ctx.globalCompositeOperation = 'source-in';
+    ctx.drawImage(fatSeal, 0, 0, canvas.width, canvas.height);    
 
     requestAnimationFrame(draw);
 }
