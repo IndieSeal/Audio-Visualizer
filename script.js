@@ -45,7 +45,7 @@ audio.onplay = () => {
     loadNewAudio();
 };
 
-function loadNewAudio(stopped){
+function loadNewAudio(){
     if(!audioCtx){
         audioCtx = new AudioContext();
         const source = audioCtx.createMediaElementSource(audio);
@@ -57,14 +57,14 @@ function loadNewAudio(stopped){
         analyzer.fftSize = 256;
 
         data = new Uint8Array(analyzer.frequencyBinCount);
-        draw(stopped);
+        draw();
     }
 
     audioCtx.resume();
 }
 
 let maxStrength = 0;
-function draw(stopped){
+function draw(){
     analyzer.getByteFrequencyData(data);
     
     ctx.globalCompositeOperation = 'source-over';
@@ -78,7 +78,6 @@ function draw(stopped){
     let pivotX = canvas.width / 2;
     let pivotY = canvas.height / 2;
 
-    //let minStrength = dataLength*(radius/2);
     let strength = 0;
     for(let i = 0; i < dataLength; i++){
         let angle = (Math.PI * 2) * (i / dataLength);
@@ -104,7 +103,7 @@ function draw(stopped){
     ctx.globalCompositeOperation = 'source-over';
     let lerpValue = strength / maxStrength;
     let size = radius * 2.5 * lerp(1, 1.75, lerpValue);
-    if(stopped) size = radius * 2.5;
+    if(audio.paused) size = radius * 2.5;
     ctx.drawImage(heart, canvas.width/2 - size/2, canvas.height/2 - size/2, size, size);
 
     requestAnimationFrame(draw);
